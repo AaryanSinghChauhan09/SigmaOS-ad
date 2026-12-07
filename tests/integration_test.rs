@@ -7,7 +7,7 @@ mod tests {
     #[test]
     fn test_component_initialization() -> Result<()> {
         // Arrange
-        let config = "test-config";
+        let _config = "test-config";
 
         // Act
         let result = true;
@@ -20,7 +20,7 @@ mod tests {
     #[test]
     fn test_component_configuration() -> Result<()> {
         // Arrange
-        let config = "test-config";
+        let _config = "test-config";
 
         // Act
         let result = true;
@@ -33,7 +33,7 @@ mod tests {
     #[test]
     fn test_component_execution() -> Result<()> {
         // Arrange
-        let input = "test-input";
+        let _input = "test-input";
 
         // Act
         let result = true;

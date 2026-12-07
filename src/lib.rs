@@ -16,9 +16,9 @@ fn generate_guid() -> String {
     format!(
         "{{{:08x}-{:04x}-{:04x}-{:04x}-{:012x}}}",
         random_part,
-        (timestamp >> 32) as u16 & 0xFFFF,
-        (timestamp >> 48) as u16 & 0xFFFF,
-        (timestamp >> 64) as u16 & 0xFFFF,
+        ((timestamp >> 32) as u16),
+        ((timestamp >> 48) as u16),
+        ((timestamp >> 64) as u16),
         timestamp & 0xFFFFFFFFFFFF
     )
 }
@@ -640,7 +640,7 @@ mod tests {
 
     #[test]
     fn test_ad_object_type() {
-        let types = vec![
+        let types = [
             ADObjectType::Domain,
             ADObjectType::OrganizationalUnit,
             ADObjectType::User,
@@ -655,7 +655,7 @@ mod tests {
 
     #[test]
     fn test_group_type() {
-        let types = vec![
+        let types = [
             GroupType::Security,
             GroupType::Distribution,
             GroupType::Both,
@@ -665,7 +665,7 @@ mod tests {
 
     #[test]
     fn test_group_scope() {
-        let scopes = vec![
+        let scopes = [
             GroupScope::DomainLocal,
             GroupScope::Global,
             GroupScope::Universal,
@@ -675,7 +675,7 @@ mod tests {
 
     #[test]
     fn test_domain_mode() {
-        let modes = vec![
+        let modes = [
             DomainMode::Mixed2000,
             DomainMode::Native2000,
             DomainMode::Windows2003,
