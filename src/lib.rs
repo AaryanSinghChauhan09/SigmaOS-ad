@@ -24,7 +24,7 @@ fn generate_guid() -> String {
 }
 
 /// Active Directory object types
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum ADObjectType {
     /// Domain
     Domain,
@@ -45,7 +45,7 @@ pub enum ADObjectType {
 }
 
 /// Active Directory object
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ADObject {
     /// Object GUID
     pub guid: String,
@@ -70,7 +70,7 @@ pub struct ADObject {
 }
 
 /// Active Directory user
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ADUser {
     /// Base object
     pub object: ADObject,
@@ -95,7 +95,7 @@ pub struct ADUser {
 }
 
 /// Active Directory group
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ADGroup {
     /// Base object
     pub object: ADObject,
@@ -112,7 +112,7 @@ pub struct ADGroup {
 }
 
 /// Group type
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum GroupType {
     /// Security group
     Security,
@@ -123,7 +123,7 @@ pub enum GroupType {
 }
 
 /// Group scope
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum GroupScope {
     /// Domain local
     DomainLocal,
@@ -134,7 +134,7 @@ pub enum GroupScope {
 }
 
 /// Active Directory domain
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ADDomain {
     /// Domain name
     pub domain_name: String,
@@ -155,7 +155,7 @@ pub struct ADDomain {
 }
 
 /// Subnet
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Subnet {
     /// Subnet name
     pub name: String,
@@ -166,7 +166,7 @@ pub struct Subnet {
 }
 
 /// Domain mode
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum DomainMode {
     /// Windows 2000 mixed mode
     Mixed2000,
@@ -187,7 +187,7 @@ pub enum DomainMode {
 }
 
 /// Active Directory service
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ADService {
     /// Domain
     pub domain: ADDomain,
@@ -206,7 +206,7 @@ pub struct ADService {
 }
 
 /// Active Directory statistics
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
 pub struct ADStatistics {
     /// Total objects
     pub total_objects: u64,
@@ -607,7 +607,25 @@ impl ADService {
         }
 
         for computer in export.computers {
-            self.computers.insert(computer.dn.clone(), computer);
+            self.computers.insert(computer.dn.clone(), computer.clone());
+            self.objects.insert(computer.dn.clone(), computer);
+        }
+
+        // Rebuild the unified object index (export_data does not carry it).
+        self.objects.clear();
+        for user in self.users.values() {
+            self.objects
+                .insert(user.object.dn.clone(), user.object.clone());
+        }
+        for group in self.groups.values() {
+            self.objects
+                .insert(group.object.dn.clone(), group.object.clone());
+        }
+        for ou in self.organizational_units.values() {
+            self.objects.insert(ou.dn.clone(), ou.clone());
+        }
+        for computer in self.computers.values() {
+            self.objects.insert(computer.dn.clone(), computer.clone());
         }
 
         // Recalculate statistics
@@ -617,10 +635,30 @@ impl ADService {
         self.stats.total_computers = self.computers.len() as u64;
         self.stats.total_objects = self.objects.len() as u64;
     }
+
+    /// Persist the service state as JSON to `path`.
+    pub fn save_to(&self, path: &std::path::Path) -> anyhow::Result<()> {
+        let export = self.export_data();
+        let json = serde_json::to_string_pretty(&export)?;
+        std::fs::write(path, json)?;
+        Ok(())
+    }
+
+    /// Load service state from a JSON file previously written by `save_to`.
+    /// Returns `false` when the file does not exist (fresh service).
+    pub fn load_from(&mut self, path: &std::path::Path) -> anyhow::Result<bool> {
+        if !path.exists() {
+            return Ok(false);
+        }
+        let text = std::fs::read_to_string(path)?;
+        let export: ADExport = serde_json::from_str(&text)?;
+        self.import_data(export);
+        Ok(true)
+    }
 }
 
 /// AD export data
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct ADExport {
     /// Domain
     pub domain: ADDomain,
