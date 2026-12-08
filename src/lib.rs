@@ -10,7 +10,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 fn generate_guid() -> String {
     let timestamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
-        .unwrap()
+        .unwrap_or_default()
         .as_nanos();
     let random_part = (timestamp % 0xFFFFFFFF) as u32;
     format!(
@@ -300,11 +300,11 @@ impl ADService {
             description: String::new(),
             created_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             modified_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             attributes: HashMap::new(),
             parent_dn: "DC=sigmaos,DC=local".into(),
@@ -340,11 +340,11 @@ impl ADService {
             description: String::new(),
             created_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             modified_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             attributes,
             parent_dn: "OU=Users,DC=sigmaos,DC=local".into(),
@@ -362,7 +362,7 @@ impl ADService {
             account_enabled: true,
             password_last_set: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             groups: vec![],
         };
@@ -392,11 +392,11 @@ impl ADService {
             description: String::new(),
             created_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             modified_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             attributes: HashMap::new(),
             parent_dn: "OU=Groups,DC=sigmaos,DC=local".into(),
@@ -432,11 +432,11 @@ impl ADService {
             description: String::new(),
             created_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             modified_at: std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
-                .unwrap()
+                .unwrap_or_default()
                 .as_secs(),
             attributes: HashMap::new(),
             parent_dn: "OU=Computers,DC=sigmaos,DC=local".into(),
