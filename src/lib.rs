@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-ad — comprehensive Active Directory component.
 //!
 //! Provides Active Directory functionality for identity management,

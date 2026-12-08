@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! sigmaos-ad — Active Directory service CLI.
 //!
 //! Usage:
