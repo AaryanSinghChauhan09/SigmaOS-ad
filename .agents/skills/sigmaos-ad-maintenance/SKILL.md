@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ad-maintenance
-description: Maintain SigmaOS-ad (system): Provides Active Directory functionality for identity management, including users, groups, organizational units, and domain services.
+description: "Maintain SigmaOS-ad (system): Provides Active Directory functionality for identity management, including users, groups, organizational units, and domain services."
 ---
 
 # SigmaOS-ad Maintenance & Parity Skill
