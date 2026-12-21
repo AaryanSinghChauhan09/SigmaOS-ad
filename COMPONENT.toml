@@ -7,7 +7,7 @@ description = "Provides Active Directory functionality for identity management, 
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-ad"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
