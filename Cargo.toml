@@ -3,7 +3,7 @@ name = "SigmaOS-ad"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component - part of multi-repository architecture"
+description = "Provides Active Directory functionality for identity management, including users, groups, organizational units, and domain services."
 
 [lib]
 name = "ad"
