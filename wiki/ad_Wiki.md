@@ -4,7 +4,7 @@ Provides Active Directory functionality for identity management, including users
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-ad`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
