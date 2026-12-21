@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ad
 - **Description:** Provides Active Directory functionality for identity management, including users, groups, organizational units, and domain services.
-- **Implementation:** Rust crate — 2 source file(s), ~1191 LOC
+- **Implementation:** Rust — 3 source file(s), ~1236 LOC + 1 shell script(s), ~77 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 3
-- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
+- **Last commit:** docs(readme): regenerate — Quick start + What's next sections (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
