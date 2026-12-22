@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** This repository is currently a minimal no_std component identity scaffold. Its library exposes a Component named SigmaOS-ad.
+- **Description:** Provides Active Directory functionality for identity management, including users, groups, organizational units, and domain services.
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-ad` · Version `0.1.0` · Kind `common_lib` · Category `Developer Tools`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
