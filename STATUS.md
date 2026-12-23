@@ -63,6 +63,22 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Add comprehensive CLI integration tests covering invalid flags, stdin/stdout pipes, and non-zero failure paths.
 3. Publish shell completions, manpages, and clean `wiki/` documentation.
 
+### 4.3 Debian-Track Readiness (Debian/Mint-style stability)
+
+`sigmaos-ad` provides Active Directory identity tooling used by Debian-track identity flows:
+
+- [ ] Signed `.deb` publish into `trixie-sigmaos` via `SigmaOS-pkgs-deb/scripts/publish-deb.sh` (maintainer GPG key `SIGMAOS_DEB_SIGN_KEY` from CI secrets).
+- [ ] Repo served over HTTPS at `SIGMAOS_DEB_REPO_URL`; referenced when building the Debian live image.
+- [ ] Installed-system verification on clean trixie: `apt install sigmaos-ad`; `piuparts` install/upgrade and `autopkgtest` smoke green in CI.
+- [ ] ad interoperates with Debian `samba`/`sssd` identity stack on trixie.
+
+### 4.4 Maintenance & R&D (Debian-like stability)
+
+- Track Debian `samba`/`sssd` stable releases and backport safe identity semantics compatible with SigmaOS identity.
+- Maintain a compatibility matrix: every ad command vs. Debian identity reference behavior, with exit-code fidelity notes.
+- Regression watch: run ad tests on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
+- Research: reproducible identity-fixture output for deterministic AD testing.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
