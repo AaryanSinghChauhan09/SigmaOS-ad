@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Provides Active Directory functionality for identity management, including users, groups, organizational units, and domain services."
+license = "GPL-3.0-or-later"
 upstream = []
 
 [contract]
